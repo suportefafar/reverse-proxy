@@ -71,6 +71,13 @@ laras2026.farmacia.ufmg.br {
     reverse_proxy laras2026-website:80
 }
 
+redacao.farmacia.ufmg.br {
+    import tlsConfig
+    import securityHeaders
+    import siteLogs redacao
+    reverse_proxy redacao:80
+}
+
 design-system.farmacia.ufmg.br {
     import tlsConfig
     import securityHeaders

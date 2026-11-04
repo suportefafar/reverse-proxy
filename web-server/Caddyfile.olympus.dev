@@ -152,6 +152,15 @@ https://laras2026.farmacia.local {
     reverse_proxy laras2026-website:80
 }
 
+http://redacao.farmacia.local {
+    reverse_proxy redacao:80
+}
+
+https://redacao.farmacia.local {
+    import devTls
+    reverse_proxy redacao:80
+}
+
 http://cronos.farmacia.local {
     reverse_proxy cronos:8080
 }
