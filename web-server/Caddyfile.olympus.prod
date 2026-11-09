@@ -36,17 +36,17 @@ farmacia.ufmg.br, www.farmacia.ufmg.br {
     reverse_proxy institutional-website:80
 }
 
-intranet.farmacia.ufmg.br {
+intranet-legacy.farmacia.ufmg.br {
     import tlsConfig
     import securityHeaders
-    import siteLogs intranet
+    import siteLogs intranet-legacy
     reverse_proxy intranet-website:80
 }
 
-intranet-stage.farmacia.ufmg.br {
+intranet.farmacia.ufmg.br, intranet-stage.farmacia.ufmg.br {
     import tlsConfig
     import securityHeaders
-    import siteLogs intranet-stage
+    import siteLogs intranet
     reverse_proxy intranet:80
 }
 
