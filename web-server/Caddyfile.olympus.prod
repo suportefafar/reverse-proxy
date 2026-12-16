@@ -157,3 +157,10 @@ cronos.farmacia.ufmg.br {
     respond @notAllowed 403
     reverse_proxy cronos:8080
 }
+
+mmlab.farmacia.ufmg.br {
+    import tlsConfig
+    import securityHeaders
+    import siteLogs mmlab
+    reverse_proxy mmlab:8080
+}
