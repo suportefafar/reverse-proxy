@@ -140,7 +140,6 @@ cronos.farmacia.ufmg.br {
 }
 
 mmlab.farmacia.ufmg.br {
-    import tlsConfig
     import securityHeaders
     import siteLogs mmlab
     reverse_proxy mmlab:8080
