@@ -28,3 +28,13 @@ The dev Compose override publishes only on loopback: Dike `3002`, PostgreSQL `54
 ## Athenas local
 
 `athenas.farmacia.local` em HTTP e HTTPS aponta para `athenas:3000` na rede `edge`, em desenvolvimento. `athenas.farmacia.ufmg.br` usa TLS e aponta para o mesmo serviço na produção. O Olympus mantém web/worker/Ollama e usa PostgreSQL com pgvector. Depois de atualizar os serviços, `olymctl` recarrega o Caddy para aplicar o arquivo montado sem depender de mudanças na imagem.
+
+## Automatic production TLS
+
+The production Caddyfile obtains and renews public certificates automatically
+for its configured hostnames. DNS must point each name to this proxy and public
+TCP ports 80 and 443 must reach Caddy for ACME validation. Caddy stores its
+certificates and ACME account in the persistent `caddy-data` volume; retain it
+across deployments. An unavailable or incorrectly routed hostname cannot obtain
+a certificate until its DNS and network path are corrected. Inspect Caddy logs
+and verify each hostname after deployment.
